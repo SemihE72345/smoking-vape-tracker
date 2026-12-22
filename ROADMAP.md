@@ -47,10 +47,10 @@ with synthetic data and keep personal records and secrets out of Git.
 These describe intended behaviour. Step 1.4 will determine which requirements
 belong in the first release. Keep identifiers stable when refining wording.
 
-**Approved data model.** Store one event per puff or cigarette and calculate
-totals by counting events. Keep track of whether each event came from quick
-recording or manual entry so that undo can distinguish them. Design the
-database schema in Step 1.7.
+**Recording model.** Each individually recorded puff or cigarette is an event.
+Distinguish quick recordings from manual entries for undo. Users can also add
+untimed counts to a historical day. Keep that distinction
+when designing the database in Step 1.7.
 
 ### 1.2.1 Consumption recording
 
@@ -87,16 +87,44 @@ database schema in Step 1.7.
 
 | ID | Expected behaviour |
 | --- | --- |
-| FR-022 | Each tracking day begins at local midnight. The app calculates daily totals from events assigned to that day and retains earlier records. |
+| FR-022 | Each tracking day begins at local midnight. The app shows totals for the current local day and retains earlier records. |
 | FR-023 | At midnight, an open app immediately refreshes both counters and undo eligibility. On launch or resume, it checks the current day before displaying totals. |
 | FR-024 | Users can review the previous day in history. The home screen shows no previous-day summary. |
-| FR-025 | Users can mark a day with no events as consumption-free. An empty day without this confirmation remains unrecorded and does not count as a confirmed zero. |
+| FR-025 | Users can mark a day with no recorded consumption as consumption-free. An empty day without this confirmation remains unrecorded and does not count as a confirmed zero. |
 | FR-026 | When the device changes time zones, each event retains its original local date and time and stays on its original tracking day. |
+
+### 1.2.4 Consumption history
+
+| ID | Expected behaviour |
+| --- | --- |
+| FR-027 | Users can switch between a calendar and a chronological list of days. Selecting a day in either view opens its tracker. |
+| FR-028 | The day tracker groups events by the hour when consumption occurred. |
+| FR-029 | Users can filter a day's events by consumption type, time range or both together. |
+| FR-030 | The calendar uses both colour and symbols to distinguish days with consumption, confirmed consumption-free days and unrecorded days. It also identifies today and future dates. |
+| FR-031 | Before adding consumption to a confirmed consumption-free day, the app asks for confirmation. Confirming removes the status and saves the entry together. Cancelling leaves the day unchanged. |
+| FR-032 | Users can manually enter events for any past date, including dates before first use, to transfer records from notebooks or other apps. |
+
+### 1.2.5 Statistics and visualisation
+
+| ID | Expected behaviour |
+| --- | --- |
+| FR-033 | Users can add untimed counts for a date and consumption type. Add the full quantity to existing counts and preserve individual events. Users account for overlap themselves. |
+| FR-034 | Users can select a calendar day, week, month or year, all recorded history or a custom date range. Weekly and monthly views follow calendar boundaries. |
+| FR-035 | The statistics screen has Overview, Vape and Cigarette tabs. The overview keeps puffs and cigarettes in separate units. |
+| FR-036 | Show total consumption (S01), daily average (S02) and the highest and lowest consumption days (S03 and S04). |
+| FR-037 | Exclude unrecorded days from the daily average, include confirmed zeros and show coverage, such as “5 of 7 days recorded”. |
+| FR-038 | Calculate average time between events (S06) and time since last consumption (S07) from eligible timestamps. Label partial results and show “Insufficient data” when timing cannot be established. Never assign times to untimed counts. |
+| FR-039 | Show percentage changes in both total consumption and daily average against the previous equivalent calendar period (S08). |
+| FR-040 | Show longest and current streaks (S10 and S11) for cigarette-free days, vape-free days and days free of both. |
+| FR-041 | Use bar charts for the initial statistics views. |
+| FR-042 | If a day is unrecorded, mark continuity across that gap as unverified. Let users confirm missing days retrospectively and recalculate the affected streaks. |
+
+**Acceptance criteria to refine in Step 1.5.** Cover percentage comparisons with
+a zero or missing previous value, how users confirm a day free of one type,
+and when an untimed count makes the latest consumption time uncertain.
 
 ### Remaining functional topics
 
-- **1.2.4** Consumption history
-- **1.2.5** Statistics and visualisation
 - **1.2.6** Goals and reduction
 - **1.2.7** Settings and preferences
 - **1.2.8** Data management
@@ -112,6 +140,7 @@ database schema in Step 1.7.
 | BL-005 | Craving intensity |
 | BL-006 | Personal notes |
 | BL-007 | Optional reduction goals based on separate first-week averages for puffs and cigarettes |
+| BL-008 | Additional chart types, such as line charts or heatmaps |
 
 ## Phase handoff
 
