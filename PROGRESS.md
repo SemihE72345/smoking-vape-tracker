@@ -10,25 +10,33 @@
 - [x] 1.2.3 Daily tracking and reset rules agreed.
 - [x] 1.2.4 History views, filters and manual entry for any past date agreed.
 - [x] 1.2.5 Statistics, visualisation and handling incomplete data agreed.
-- [ ] 1.2.6 Goals and reduction. Start with the optional first-week baseline.
+- [x] 1.2.6 Goals, baselines, progress display and reduction schedules agreed.
+- [ ] 1.2.7 Settings and preferences. Start with defaults and how users change them.
 
-See [ROADMAP.md](ROADMAP.md#functional-requirements) for FR-001 through FR-042.
+See [ROADMAP.md](ROADMAP.md#functional-requirements) for FR-001 through FR-057.
 This is planning work. No app functionality has been implemented or tested.
 
 ## Open decisions
 
-1. Should the baseline use the first seven calendar days or the first seven
-   recorded days if tracking has gaps?
-2. When should the baseline start, and can historical records contribute?
-3. How should users choose and adjust separate goals for puffs and cigarettes?
+1. Which recording layout should appear on first launch?
+2. Should haptics and single-entry history deletion confirmation start enabled?
+3. Should appearance follow iOS automatically or also allow a manual theme choice?
 
 ## Context for the next session
 
 - Windows 10 and an iPhone 14 Pro Max. Git, GitHub, VS Code and Codex are configured.
 - iOS first. Prioritise learning, privacy, offline use and a calm, accessible dashboard.
-- Begin with tracking only. Revisit goals and first-week averages later.
+- Goals are optional. Users can start a schedule immediately or wait for a baseline
+  prompt. Count 3, 7 or 14 recorded days, including confirmed zeros. Allow a
+  historical range and keep older baselines after recalculation.
+- Configure schedules independently for puffs and cigarettes. Choose a fixed
+  reduction per interval or a final target and date. Support preset and custom
+  intervals and zero or positive final targets. Preserve earlier schedules and
+  daily targets after edits. No pause feature. Show excess in a second colour
+  on the target bar. Revisit notifications later.
 - Quick recording happens on the home screen. Manual entry happens in a selected day's tracker.
-- Untimed counts add to existing events in full. Users account for overlap.
+- Untimed counts add to existing events in full. Preview the existing count,
+  addition and resulting total before saving. Users account for overlap.
   Use eligible timestamps for timing statistics and disclose gaps.
 - Each type has its own persistent undo control for today's quick recordings only.
   Manage manual entries through history. Undo confirmation defaults to on.
@@ -48,16 +56,16 @@ This is planning work. No app functionality has been implemented or tested.
 - Semih authorised creating and maintaining ROADMAP.md and PROGRESS.md throughout
   development. This permission covers only these two files. Follow [AGENTS.md](AGENTS.md)
   for other changes. Wait for Semih's instructions before each commit and push.
-  Keep commit messages short and specific to the milestone.
+  Commit or push only what Semih has reviewed. If the same message contains new
+  answers, finish the requested Git operations first, then make the new edits
+  locally for later review. Keep commit messages short and specific.
 
 ## Planning exercise
 
-Start with 50 synthetic timestamped puffs. Add 150 untimed puffs for the same
-day. Expect 200 puffs and exactly 50 timestamps. If the user intended a final
-total of 150, the amount to add was 100. For a separate streak check, confirm
-Monday, Tuesday, Thursday and Friday as consumption-free. Expect an unverified
-gap until Wednesday is confirmed. Confirming it as consumption-free gives five
-consecutive days.
+Use a synthetic schedule with a daily target of 100 puffs in week one and 90
+in week two. During week two, change the target for week three from 80 to 85.
+Review the first two weeks. Their targets should still be 100 and 90, and
+the original schedule should remain available for comparison.
 
 ## Fresh project chat prompt
 

@@ -23,7 +23,7 @@ with synthetic data and keep personal records and secrets out of Git.
 | 3. Core application and navigation | Build reusable components and navigate between screens using sample data. |
 | 4. Database integration | Save and correct events offline. Verify that changes survive reopening the app. |
 | 5. Statistics and consumption history | Calculate daily, weekly and monthly totals and check them across date boundaries. |
-| 6. Goals and reduction tracking | Support adjustable targets and measure progress. Evaluate a first-week baseline. |
+| 6. Goals and reduction tracking | Calculate optional baselines, schedule adjustable targets and show progress for each consumption type. |
 | 7. Advanced functionality | Prioritise optional features based on experience with the core app and test each addition. |
 | 8. Testing and documentation | Run end-to-end checks and document setup, usage and maintenance. |
 
@@ -118,14 +118,41 @@ when designing the database in Step 1.7.
 | FR-040 | Show longest and current streaks (S10 and S11) for cigarette-free days, vape-free days and days free of both. |
 | FR-041 | Use bar charts for the initial statistics views. |
 | FR-042 | If a day is unrecorded, mark continuity across that gap as unverified. Let users confirm missing days retrospectively and recalculate the affected streaks. |
+| FR-043 | Before saving a manual historical count, preview the existing count for that day and type, the quantity being added and the resulting total. Let the user confirm or cancel. |
 
 **Acceptance criteria to refine in Step 1.5.** Cover percentage comparisons with
 a zero or missing previous value, how users confirm a day free of one type,
 and when an untimed count makes the latest consumption time uncertain.
 
+### 1.2.6 Goals and reduction
+
+| ID | Expected behaviour |
+| --- | --- |
+| FR-044 | Users can set a goal immediately without waiting for a baseline, or start with tracking alone. |
+| FR-045 | For users who defer goal setup, offer a goal based on their average once the baseline is ready. Users can decline and activate goals later. |
+| FR-046 | Before logging begins, let users choose the baseline length. Offer 3 days, 1 week or 2 weeks, with a maximum of 14 recorded days. |
+| FR-047 | Calculate a separate daily average for each type using the first selected number of recorded days. Skip unrecorded days and include confirmed zeros. |
+| FR-048 | Users can start a new baseline period or select a historical date range to use existing records. |
+| FR-049 | Support gradual reductions using a schedule configured by the user. |
+| FR-050 | Users can independently enable, disable and configure goals, targets and reduction schedules for puffs and cigarettes. |
+| FR-051 | Users can manually recalculate a baseline and keep previous baselines for comparison. |
+| FR-052 | Fill each progress bar up to its daily target. When consumption exceeds the target, keep the target portion full and show the excess in a second colour on the same bar. |
+| FR-053 | Users can specify a fixed reduction per interval or provide a final target and completion date for the app to calculate the schedule. |
+| FR-054 | Offer daily, weekly, fortnightly and monthly intervals, plus custom intervals such as every five days. |
+| FR-055 | Users can choose zero or a positive final target. Scheduled reductions stop at that target. |
+| FR-056 | Active schedules do not support pausing. Users can still edit a schedule or disable a goal independently for each type. |
+| FR-057 | Users can edit an active schedule. Preserve previous configurations and the targets that applied on past dates so edits leave historical comparisons intact. |
+
+**Example for review.** With a target of 100 and 115 recorded, the target
+portion represents 100 and the excess represents 15. A text label such as
+“15 over target” would make the distinction accessible without relying on colour.
+
+**Acceptance criteria to refine in Step 1.5.** Cover rounding when a reduction
+does not divide evenly across intervals, displaying a zero target, and when
+schedule edits take effect. Target notifications are deferred (BL-010).
+
 ### Remaining functional topics
 
-- **1.2.6** Goals and reduction
 - **1.2.7** Settings and preferences
 - **1.2.8** Data management
 
@@ -139,8 +166,10 @@ and when an untimed count makes the latest consumption time uncertain.
 | BL-004 | Consumption triggers |
 | BL-005 | Craving intensity |
 | BL-006 | Personal notes |
-| BL-007 | Optional reduction goals based on separate first-week averages for puffs and cigarettes |
+| BL-007 | Baseline-based goals moved into FR-044 to FR-051. |
 | BL-008 | Additional chart types, such as line charts or heatmaps |
+| BL-009 | Standalone fixed targets and percentage-based goals alongside scheduled reduction |
+| BL-010 | Revisit optional target notifications in a later phase |
 
 ## Phase handoff
 
@@ -148,3 +177,7 @@ and when an untimed count makes the latest consumption time uncertain.
 2. Ask Semih to confirm phase completion. Keep the current phase open until confirmed.
 3. Update PROGRESS.md and explain the changes. Wait for Semih's instructions for each commit and push. Use a short, specific commit message.
 4. Start the next phase in a fresh project chat using the handoff prompt.
+
+When a commit or push request also contains new decisions, complete the requested
+Git operations on the reviewed version first. Keep the new decisions in local
+edits for the next review.
