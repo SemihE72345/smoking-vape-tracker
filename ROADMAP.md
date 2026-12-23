@@ -5,14 +5,25 @@ Read [AGENTS.md](AGENTS.md) for the teaching and development rules. See
 
 ## Purpose
 
-Build a private, accessible iOS app for personal use, with the option to share it
-with friends and family later. Public release is undecided. Start with accurate
-offline tracking. Later, support gradual reduction towards cessation with
-adjustable goals and non-judgemental feedback.
+Build a private, offline tracker for one person on one iPhone. The aim is to
+understand personal habits and work towards quitting smoking and vaping.
+Sharing the app and publishing it are out of scope.
 
 The learning goal is to understand, maintain and extend the app independently.
 Explain each design choice together before implementing it. Test each increment
 with synthetic data and keep personal records and secrets out of Git.
+
+## First useful version
+
+The approved minimum viable product (MVP) covers four everyday tasks.
+
+1. Record a puff or cigarette with one tap and an automatic timestamp.
+2. See today's separate counts and undo the latest quick entry of either type.
+3. Review consumption history stored locally in SQLite, available offline across restarts and midnight.
+4. Check daily, weekly and monthly totals for each type.
+
+Use the tracker before adding more features. Revisit goals, charts and extra
+settings when they solve a problem in daily use or teach a skill worth practising.
 
 ## Development phases
 
@@ -44,8 +55,8 @@ with synthetic data and keep personal records and secrets out of Git.
 
 ## Functional requirements
 
-These describe intended behaviour. Step 1.4 will determine which requirements
-belong in the first release. Keep identifiers stable when refining wording.
+Use this section as a reference for decisions already made. Only the features
+selected for the first version need detailed design and tests at this stage.
 
 **Recording model.** Each individually recorded puff or cigarette is an event.
 Distinguish quick recordings from manual entries for undo. Users can also add
@@ -151,10 +162,39 @@ portion represents 100 and the excess represents 15. A text label such as
 does not divide evenly across intervals, displaying a zero target, and when
 schedule edits take effect. Target notifications are deferred (BL-010).
 
-### Remaining functional topics
+### 1.2.7 Settings and preferences
 
-- **1.2.7** Settings and preferences
-- **1.2.8** Data management
+| ID | Expected behaviour |
+| --- | --- |
+| FR-058 | Follow the iPhone's appearance by default. Users can select Light, Dark or System. |
+| FR-059 | Offer the three recording layouts during initial setup. Use equal-sized buttons by default when both types are enabled. |
+| FR-060 | Users can independently enable or disable vape and cigarette tracking. Hide controls and views for a disabled type throughout the app and retain its history when disabled. |
+| FR-061 | Enable haptic feedback, recording animations, undo confirmation and single-entry deletion confirmation by default. Each has its own switch. Bulk deletion always requires confirmation. |
+| FR-062 | Follow the device's regional settings by default. Allow manual overrides for date format, 12- or 24-hour time and the first day of the week. |
+| FR-063 | Offer guided setup for consumption types, recording layout, baseline duration and optional goals. Users can skip setup and revisit it from Settings. |
+| FR-064 | Users can reset one category of preferences or all preferences. Preserve consumption history and existing goal records in either case. |
+
+**Acceptance criteria to refine in Step 1.5.** Check that re-enabling a type
+restores access to its history. Decide how to handle attempts to disable both
+types and which baseline duration applies when users skip setup.
+
+### 1.2.8 Data management
+
+| ID | Expected behaviour |
+| --- | --- |
+| FR-065 | Deferred. Revisit full-history CSV export only if a personal need arises. |
+
+The following options are outside the MVP.
+
+- **Export and import.** Add full-history JSON export later. Defer external file imports.
+- **Backup.** Start with manual backups to a chosen location. Include events,
+  untimed counts, tracking status, baselines, goals, schedules, goal history and
+  preferences. Decide on protection before implementing backups. Revisit automation later.
+- **Restore.** Offer a choice between replacing current data and merging it.
+- **Deletion.** Keep individual and selected-event deletion (D01–D02). Support a day
+  (D03), date range (D04), all puffs (D05), all cigarettes (D06), all consumption
+  history (D07), goal and baseline history (D08) and a factory reset (D09).
+  Require a typed confirmation phrase for significant deletions and factory reset.
 
 ## Ideas for later review
 
@@ -170,6 +210,7 @@ schedule edits take effect. Target notifications are deferred (BL-010).
 | BL-008 | Additional chart types, such as line charts or heatmaps |
 | BL-009 | Standalone fixed targets and percentage-based goals alongside scheduled reduction |
 | BL-010 | Revisit optional target notifications in a later phase |
+| BL-011 | Consider optional app authentication, such as Face ID or a PIN, in Phase 7 |
 
 ## Phase handoff
 
