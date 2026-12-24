@@ -36,10 +36,10 @@ settings when they solve a problem in daily use or teach a skill worth practisin
 
 ### Interface direction
 
-Use familiar iOS controls with a personalised dashboard. The first sketch
-proposes two tabs. Home groups each count with its own recording and undo
-buttons. History shows daily, weekly or monthly totals and a list of days.
-The stacked layout and teal and indigo colours are proposals for review.
+The approved first version uses familiar iOS controls and two tabs.
+Home stacks a teal vape card above an indigo cigarette card. Each card
+groups its count with its own recording and undo buttons. History uses
+the same colours for daily, weekly and monthly totals and lists individual days.
 
 **Walkthrough with sample data.** Start with 24 puffs and 3 cigarettes today.
 Tap Log puff once. Expect 25 puffs and 3 cigarettes. Tap Undo on the puff card
