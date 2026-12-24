@@ -25,6 +25,26 @@ The approved minimum viable product (MVP) covers four everyday tasks.
 Use the tracker before adding more features. Revisit goals, charts and extra
 settings when they solve a problem in daily use or teach a skill worth practising.
 
+### Approved non-functional requirements
+
+1. **Performance.** Recording a puff or cigarette should feel immediate.
+2. **Reliability.** Saved records survive app restarts and daily resets.
+3. **Privacy.** Consumption data stays on the iPhone.
+4. **Offline use.** All core features work without an internet connection.
+5. **Usability.** One tap from the home screen records either type.
+6. **Maintainability.** Keep the code readable, organised and easy for Semih to explain and change.
+
+### Interface direction
+
+Use familiar iOS controls with a personalised dashboard. The first sketch
+proposes two tabs. Home groups each count with its own recording and undo
+buttons. History shows daily, weekly or monthly totals and a list of days.
+The stacked layout and teal and indigo colours are proposals for review.
+
+**Walkthrough with sample data.** Start with 24 puffs and 3 cigarettes today.
+Tap Log puff once. Expect 25 puffs and 3 cigarettes. Tap Undo on the puff card
+and confirm. Expect 24 puffs and 3 cigarettes again on both Home and History.
+
 ## Development phases
 
 | Phase | What to learn and demonstrate |

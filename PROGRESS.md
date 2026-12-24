@@ -6,9 +6,12 @@
 
 - [x] 1.1 Personal use only. No distribution or public release.
 - [x] 1.2 Functional choices recorded.
-- [ ] 1.3 Review the basic privacy, accessibility and reliability checks.
+- [x] 1.3 Six [non-functional requirements](ROADMAP.md#approved-non-functional-requirements) approved.
 - [x] 1.4 First version approved. CSV export is out of scope.
-- [ ] 1.5–1.10 Sketch only that version, review it together and confirm Phase 1 completion.
+- [ ] 1.5–1.6 Review the [Home and History sketch](ROADMAP.md#interface-direction)
+  and recording walkthrough. The iOS style with a personalised dashboard is agreed.
+  Confirm whether to keep the two counters stacked or place them side by side.
+- [ ] 1.7–1.10 Review the database, technology choices and tests, then confirm Phase 1 completion.
 
 ## Next session
 
