@@ -2,7 +2,8 @@
 
 ## Resume here
 
-**Phase 1 — Planning and requirements** is in progress. Phase 2 has not been approved.
+**Phase 1 — Planning and requirements** is ready for completion confirmation.
+Wait for Semih to confirm before starting Phase 2 in a fresh chat.
 
 - [x] 1.1 Personal use only. No distribution or public release.
 - [x] 1.2 Functional choices recorded.
@@ -11,8 +12,9 @@
 - [x] 1.5–1.6 [Home and History design](ROADMAP.md#interface-direction) approved.
   Home uses stacked cards, teal for vape puffs and indigo for cigarettes.
 - [x] 1.7 [Single-table SQLite design](ROADMAP.md#approved-mvp-database) approved.
-- [ ] 1.8 Review how the proposed tools work together when recording a puff.
-- [ ] 1.9–1.10 Review tests and documentation, then confirm Phase 1 completion.
+- [x] 1.8 [Technology stack and architecture](ROADMAP.md#approved-technology-stack) approved.
+- [x] 1.9 [MVP test plan](ROADMAP.md#approved-mvp-test-plan) approved.
+- [x] 1.10 Final documentation reviewed and approved.
 
 ## Next session
 
@@ -22,12 +24,9 @@ Use [the approved first version](ROADMAP.md#first-useful-version) as the startin
 point. The detailed feature list is available for reference when needed.
 
 Windows 10 and iPhone 14 Pro Max. Git, GitHub, VS Code and Codex are configured.
-No app functionality has been implemented or tested. Use synthetic data only.
-
-**First practical check.** Offline, record two puffs and one cigarette. Undo a
-puff and reopen the app. Expect one of each. After midnight, check that both
-records are in yesterday's history and today's counts are zero. Check that
-yesterday's daily, weekly and monthly totals each include the two saved events.
+The SQLite schema and sample undo query passed in-memory checks with synthetic
+data. The app has yet to be built and tested on the iPhone. After Phase 1
+approval, start Phase 2 by checking the development tools already installed.
 
 ## File and Git permissions
 

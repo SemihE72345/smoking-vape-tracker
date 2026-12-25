@@ -61,6 +61,29 @@ CREATE TABLE consumption_events (
 Store the event's local date and time with its UTC offset. In Phase 4, test
 ordering across offsets and use the ID to break ties when timestamps match.
 
+### Approved technology stack
+
+Build the iPhone app with React Native, Expo and TypeScript. Use Expo Router
+for Home and History, Expo SQLite for local storage, and Git and GitHub for
+version control.
+
+Keep the screens, recording rules and database operations separate. For example,
+when Semih taps Log puff, Home requests a new event, the recording logic assigns
+its type and time, and the database saves it. Home then shows the updated count.
+
+### Approved MVP test plan
+
+Use synthetic records on the iPhone and check each feature as it is built.
+
+1. **Recording and undo.** Offline, start at zero and log two puffs and one
+   cigarette. Confirm Undo Vape. Both screens should show one of each.
+2. **Persistence.** Reopen the app offline. Counts and timestamps should match
+   the saved entries.
+3. **Midnight.** Start a new local day. Today's counts should be zero, and
+   yesterday's entries should remain in History and be ineligible for undo.
+4. **Totals.** Use known records on both sides of week and month boundaries.
+   Compare daily, weekly and monthly totals with hand counts for each type.
+
 ## Development phases
 
 | Phase | What to learn and demonstrate |
