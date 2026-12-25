@@ -45,6 +45,22 @@ the same colours for daily, weekly and monthly totals and lists individual days.
 Tap Log puff once. Expect 25 puffs and 3 cigarettes. Tap Undo on the puff card
 and confirm. Expect 24 puffs and 3 cigarettes again on both Home and History.
 
+### Approved MVP database
+
+Store one row per tap in a single SQLite table. Count rows by type and date
+for totals. Undo removes the latest matching row for today.
+
+```sql
+CREATE TABLE consumption_events (
+    id INTEGER PRIMARY KEY,
+    type TEXT NOT NULL CHECK (type IN ('vape', 'cigarette')),
+    occurred_at TEXT NOT NULL
+);
+```
+
+Store the event's local date and time with its UTC offset. In Phase 4, test
+ordering across offsets and use the ID to break ties when timestamps match.
+
 ## Development phases
 
 | Phase | What to learn and demonstrate |
@@ -78,10 +94,8 @@ and confirm. Expect 24 puffs and 3 cigarettes again on both Home and History.
 Use this section as a reference for decisions already made. Only the features
 selected for the first version need detailed design and tests at this stage.
 
-**Recording model.** Each individually recorded puff or cigarette is an event.
-Distinguish quick recordings from manual entries for undo. Users can also add
-untimed counts to a historical day. Keep that distinction
-when designing the database in Step 1.7.
+**Future recording options.** If manual entries or untimed counts are added,
+extend the schema so home-screen undo can still identify quick recordings.
 
 ### 1.2.1 Consumption recording
 

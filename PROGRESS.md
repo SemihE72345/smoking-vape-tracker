@@ -10,8 +10,9 @@
 - [x] 1.4 First version approved. CSV export is out of scope.
 - [x] 1.5–1.6 [Home and History design](ROADMAP.md#interface-direction) approved.
   Home uses stacked cards, teal for vape puffs and indigo for cigarettes.
-- [ ] 1.7 Design the SQLite table for recording, undo and history.
-- [ ] 1.8–1.10 Review technology choices and tests, then confirm Phase 1 completion.
+- [x] 1.7 [Single-table SQLite design](ROADMAP.md#approved-mvp-database) approved.
+- [ ] 1.8 Review how the proposed tools work together when recording a puff.
+- [ ] 1.9–1.10 Review tests and documentation, then confirm Phase 1 completion.
 
 ## Next session
 
