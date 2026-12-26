@@ -14,10 +14,17 @@
   `node_modules/`, `.expo/` and `.env`. Review database exclusions before Phase 4.
   Semih independently verified the installation in VS Code.
 - [ ] 2.5 Understanding the generated files.
-  - 2.5.1 Semih answered all four `package.json` questions correctly. Awaiting
-    confirmation that `npm run` listed the scripts in `mobile/`.
-  - 2.5.2 Compare the Expo version range in `package.json` with the exact version
-    in `package-lock.json` and the installed copy in `node_modules/`.
+  - [x] 2.5.1 Semih answered all four `package.json` questions correctly and
+    confirmed that `npm run` listed the expected scripts.
+  - [x] 2.5.2 Semih verified Expo 58.1.5 and confirmed why `package-lock.json`
+    records exact dependency versions for reproducible installs with `npm ci`.
+  - [x] 2.5.3 Semih verified the expected `npx expo config --type public` output
+    and confirmed why sensitive information must stay out of `app.json`.
+  - [x] 2.5.4 Semih answered all seven TypeScript questions correctly, ran
+    `npx tsc --showConfig` and verified that the `AppTabs` import opens
+    `mobile/src/components/app-tabs.tsx` in VS Code.
+  - [ ] 2.5.5 Trace the Home and Explore tabs from `src/app/_layout.tsx`
+    through `src/components/app-tabs.tsx` to the screen files in `mobile/src/app/`.
 
 ### Setup checks to revisit
 
