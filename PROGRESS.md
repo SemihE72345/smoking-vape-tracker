@@ -2,8 +2,34 @@
 
 ## Resume here
 
-**Phase 1 — Planning and requirements** is ready for completion confirmation.
-Wait for Semih to confirm before starting Phase 2 in a fresh chat.
+**Phase 2 — Development environment setup** is in progress.
+
+- [x] 2.1 Semih verified Node.js v24.19.0 and npm 11.17.0 in VS Code PowerShell.
+- [x] 2.2 Semih installed Expo Go, signed in and confirmed both devices share a local network.
+  Use the same Expo account in Expo CLI when starting the development server.
+- [x] 2.3 Semih approved a single repository with the Expo app in `mobile/`.
+- [x] 2.4 Created the default SDK 58 starter with `--no-agents-md` and installed
+  dependencies with npm. Expo 58.1.5, Expo Router 58.1.2, React Native 0.88.2
+  and TypeScript 6.0.3. Expo's dependency check passed. Git ignores
+  `node_modules/`, `.expo/` and `.env`. Review database exclusions before Phase 4.
+  Semih independently verified the installation in VS Code.
+- [ ] 2.5 Understanding the generated files.
+  - 2.5.1 Semih answered all four `package.json` questions correctly. Awaiting
+    confirmation that `npm run` listed the scripts in `mobile/`.
+  - 2.5.2 Compare the Expo version range in `package.json` with the exact version
+    in `package-lock.json` and the installed copy in `node_modules/`.
+
+### Setup checks to revisit
+
+- Before the first server start, plain `tsc --noEmit` reported two CSS import errors.
+  `tsc --noEmit --types expo/types` passed. After Expo generates `expo-env.d.ts`
+  in Step 2.6, rerun `npx tsc --noEmit` in `mobile/`.
+- npm reported three moderate findings through `expo → @expo/fingerprint → minimatch`.
+  Recheck for a compatible update. The proposed forced fix would downgrade Expo to SDK 52.
+
+## Phase 1 — Planning and requirements
+
+Semih confirmed completion.
 
 - [x] 1.1 Personal use only. No distribution or public release.
 - [x] 1.2 Functional choices recorded.
@@ -25,8 +51,8 @@ point. The detailed feature list is available for reference when needed.
 
 Windows 10 and iPhone 14 Pro Max. Git, GitHub, VS Code and Codex are configured.
 The SQLite schema and sample undo query passed in-memory checks with synthetic
-data. The app has yet to be built and tested on the iPhone. After Phase 1
-approval, start Phase 2 by checking the development tools already installed.
+data. The starter has yet to run on the iPhone. The Phase 2 goal is to
+run an Expo starter app on the iPhone and verify that a small edit appears.
 
 ## File and Git permissions
 
@@ -36,9 +62,12 @@ each commit and push. Commit or push only reviewed changes. If the same message
 includes new decisions, finish the requested Git operations first, then record
 the new decisions locally for review. Keep commit messages short and specific.
 
-## Fresh project chat prompt
+## Original Phase 2 handover prompt
 
-> Read AGENTS.md and PROGRESS.md, then the relevant section of ROADMAP.md.
-> Summarise the current position and mentor me through the next decision.
-> Explain what we are doing, why and how to check it. Respect the recorded
-> permissions and wait for my confirmation before advancing to another phase.
+> I confirmed Phase 1 is complete. Begin Phase 2 — Development environment setup.
+> Read AGENTS.md, PROGRESS.md and the approved MVP and stack in ROADMAP.md.
+> Guide me from Windows 10 to running an Expo TypeScript starter app on my
+> iPhone 14 Pro Max. Start by checking Node.js and npm in PowerShell.
+> Teach one step at a time. Explain why, what to expect and how to verify it.
+> Preserve the existing repository. Follow the file and Git permissions above.
+> Stop after verifying a small edit on the phone and wait for my confirmation.
