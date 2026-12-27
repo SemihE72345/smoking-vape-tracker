@@ -23,8 +23,12 @@
   - [x] 2.5.4 Semih answered all seven TypeScript questions correctly, ran
     `npx tsc --showConfig` and verified that the `AppTabs` import opens
     `mobile/src/components/app-tabs.tsx` in VS Code.
-  - [ ] 2.5.5 Trace the Home and Explore tabs from `src/app/_layout.tsx`
-    through `src/components/app-tabs.tsx` to the screen files in `mobile/src/app/`.
+  - [x] 2.5.5 Semih traced Home and Explore to their screen files and confirmed
+    how file paths define routes and tab labels control the displayed text.
+  - [x] 2.5.6 Semih completed all three exercises on components, hooks and shared
+    constants. We reviewed how `useColorScheme()` reports the device preference,
+    `useTheme()` selects a palette and `mobile/src/constants/theme.ts` defines its colours.
+  - [ ] 2.5.7 Review assets, scripts and remaining project files.
 
 ### Setup checks to revisit
 
