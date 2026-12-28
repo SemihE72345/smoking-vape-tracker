@@ -2,9 +2,11 @@
 
 ## Resume here
 
-**Phase 2 — Development environment setup** is ready for Semih's completion
-confirmation. Keep Phase 2 open until he confirms. Start Phase 3 in a fresh
-project chat only after confirmation.
+**Phase 2 — Development environment setup** is complete. Semih stopped Metro
+and confirmed completion. Use the [Phase 3 handover prompt](#phase-3-handover-prompt)
+in a fresh project chat.
+
+## Phase 2 — Development environment setup
 
 - [x] 2.1 Semih verified Node.js v24.19.0 and npm 11.17.0 in VS Code PowerShell.
 - [x] 2.2 Semih installed Expo Go, signed in and confirmed both devices share a local network.
@@ -53,7 +55,7 @@ project chat only after confirmation.
 - [x] 2.9 Reviewed the [Phase 2 objective](ROADMAP.md#development-phases) and
   recorded the results. Semih can run the starter from Windows, explain how
   Metro delivers changes to Expo Go and verify a saved edit on the iPhone.
-- [ ] Semih confirms Phase 2 is complete.
+- [x] Semih reviewed the results and confirmed Phase 2 is complete.
 
 ### Run the starter again
 
@@ -103,6 +105,18 @@ Semih authorised ongoing updates to ROADMAP.md and PROGRESS.md only. Follow
 each commit and push. Commit or push only reviewed changes. If the same message
 includes new decisions, finish the requested Git operations first, then record
 the new decisions locally for review. Keep commit messages short and specific.
+
+## Phase 3 handover prompt
+
+> I confirmed Phase 2 is complete. Begin Phase 3 — Core application and navigation.
+> Read AGENTS.md, PROGRESS.md and the approved MVP, interface and architecture
+> in ROADMAP.md. The Expo starter in mobile/ ran on my iPhone 14 Pro Max from
+> Windows 10. TypeScript and Fast Refresh passed. Metro is stopped.
+> Start by walking me through what to keep or change in the Home and Explore
+> starter tabs for our approved Home and History design. Use synthetic data.
+> Teach one step at a time and explain how to verify each change. Ask before
+> changing any files except ROADMAP.md and PROGRESS.md. Wait for explicit
+> instructions to commit or push reviewed changes.
 
 ## Original Phase 2 handover prompt
 
