@@ -2,7 +2,9 @@
 
 ## Resume here
 
-**Phase 2 — Development environment setup** is in progress.
+**Phase 2 — Development environment setup** is ready for Semih's completion
+confirmation. Keep Phase 2 open until he confirms. Start Phase 3 in a fresh
+project chat only after confirmation.
 
 - [x] 2.1 Semih verified Node.js v24.19.0 and npm 11.17.0 in VS Code PowerShell.
 - [x] 2.2 Semih installed Expo Go, signed in and confirmed both devices share a local network.
@@ -13,7 +15,7 @@
   and TypeScript 6.0.3. Expo's dependency check passed. Git ignores
   `node_modules/`, `.expo/` and `.env`. Review database exclusions before Phase 4.
   Semih independently verified the installation in VS Code.
-- [ ] 2.5 Understanding the generated files.
+- [x] 2.5 Understanding the generated files.
   - [x] 2.5.1 Semih answered all four `package.json` questions correctly and
     confirmed that `npm run` listed the expected scripts.
   - [x] 2.5.2 Semih verified Expo 58.1.5 and confirmed why `package-lock.json`
@@ -28,13 +30,42 @@
   - [x] 2.5.6 Semih completed all three exercises on components, hooks and shared
     constants. We reviewed how `useColorScheme()` reports the device preference,
     `useTheme()` selects a palette and `mobile/src/constants/theme.ts` defines its colours.
-  - [ ] 2.5.7 Review assets, scripts and remaining project files.
+  - [x] 2.5.7 Semih traced the icon variants, inspected the reset script and
+    verified the Git ignore rules. We reviewed all nine knowledge check answers.
+- [x] 2.6 Start the development server.
+  - [x] 2.6.1 Semih signed in to Expo CLI, verified the username with
+    `npx expo whoami` and confirmed that Expo Go uses the same account.
+  - [x] 2.6.2 Semih completed all three exercises and explained Metro's bundling
+    stages, the local connection to Expo Go and Fast Refresh.
+  - [x] 2.6.3 Semih ran `npm start` and saw the QR code without warnings or errors.
+    The local server responded on port 8081 and offered an Expo Go link for iOS.
+  - [x] 2.6.4 Semih completed all three terminal exercises and the eight questions.
+    Metro was running and the iPhone had yet to scan the QR code.
+  - [x] 2.6.5 Semih independently ran `npx tsc --noEmit` after Metro started.
+    No diagnostics appeared and `$LASTEXITCODE` returned 0. Both CSS errors
+    cleared once `expo-env.d.ts` referenced Expo's type declarations.
+- [x] 2.7 Semih opened the starter in Expo Go on the iPhone 14 Pro Max.
+  Home loaded, Explore opened and scrolled, and returning to Home worked without errors.
+- [x] 2.8 Semih verified Fast Refresh twice on the iPhone. Saving a temporary
+  Home heading and restoring the original both updated the screen automatically.
+  `mobile/src/app/index.tsx` matches the committed version. The final TypeScript
+  check passed with exit code 0.
+- [x] 2.9 Reviewed the [Phase 2 objective](ROADMAP.md#development-phases) and
+  recorded the results. Semih can run the starter from Windows, explain how
+  Metro delivers changes to Expo Go and verify a saved edit on the iPhone.
+- [ ] Semih confirms Phase 2 is complete.
+
+### Run the starter again
+
+1. From the repository root, run `cd mobile` and then `npm start`.
+2. Keep Metro running. On the same local network, use the iPhone Camera to
+   scan the QR code and open Expo Go. Check that Home and Explore both load.
+3. To check types, run `npx tsc --noEmit` in a second terminal in `mobile/`.
+   Expect no diagnostics and exit code 0.
+4. When finished, press Ctrl+C in the Metro terminal.
 
 ### Setup checks to revisit
 
-- Before the first server start, plain `tsc --noEmit` reported two CSS import errors.
-  `tsc --noEmit --types expo/types` passed. After Expo generates `expo-env.d.ts`
-  in Step 2.6, rerun `npx tsc --noEmit` in `mobile/`.
 - npm reported three moderate findings through `expo → @expo/fingerprint → minimatch`.
   Recheck for a compatible update. The proposed forced fix would downgrade Expo to SDK 52.
 
@@ -62,8 +93,8 @@ point. The detailed feature list is available for reference when needed.
 
 Windows 10 and iPhone 14 Pro Max. Git, GitHub, VS Code and Codex are configured.
 The SQLite schema and sample undo query passed in-memory checks with synthetic
-data. The starter has yet to run on the iPhone. The Phase 2 goal is to
-run an Expo starter app on the iPhone and verify that a small edit appears.
+data. The Expo starter and Fast Refresh both worked on the iPhone. The starter
+still uses Home and Explore. Tracker screens and SQLite integration remain ahead.
 
 ## File and Git permissions
 
