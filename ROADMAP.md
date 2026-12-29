@@ -112,6 +112,46 @@ Use synthetic records on the iPhone and check each feature as it is built.
 | 1.9 | Testing strategy |
 | 1.10 | Documentation and final review |
 
+## Approved Phase 3 plan
+
+Build the [Home and History interface](#interface-direction) in small, testable
+steps using synthetic data held in memory. A full reload can reset the sample
+data. Phase 4 adds SQLite persistence and event-based undo. Phase 5 calculates
+daily, weekly and monthly totals from recorded events.
+
+| Step | Topic | What to demonstrate |
+| --- | --- | --- |
+| 3.1 | Review and simplify the Expo starter | Trace dependencies, remove demo content in stages and verify that both starter tabs still open. |
+| 3.2 | Establish the application structure | Explain where screens, reusable components, shared styles and recording rules belong. Add files as needed. |
+| 3.3 | Configure Home and History navigation | Rename Explore to History, update routes, labels and icons, and switch between both tabs on the iPhone. |
+| 3.4 | Establish the visual theme | Define shared colours, spacing and typography. Check readability in light and dark appearance. |
+| 3.5 | Build the Home screen layout | Stack the teal vape card above the indigo cigarette card with sample counts clear of the safe area and tabs. |
+| 3.6 | Build a reusable consumption card | Use one component with typed props for each card's title, count, colour and controls. |
+| 3.7 | Introduce React state and event handling | Update each count independently with one tap and verify rapid taps. |
+| 3.8 | Implement temporary undo | Confirm or cancel undo for each type and prevent counts from dropping below zero. |
+| 3.9 | Build the History screen | Show individual days and daily, weekly and monthly views using sample totals. |
+| 3.10 | Share temporary data between screens | Keep recording logic separate from the UI and verify that Home and History agree after logging and undo. |
+| 3.11 | Test, review and document | Run TypeScript checks, test on the iPhone, review accessibility and architecture, and record results before requesting phase confirmation. |
+
+### Phase 3 starter file decisions
+
+Keep the working two-tab navigator. Simplify the starter manually without
+running `reset-project`. These preliminary decisions guide the review.
+Ask before making any application file changes. Paths are relative to `mobile/`.
+
+| Decision | Files and rationale |
+| --- | --- |
+| Keep | Preserve documentation, licensing, Git and VS Code settings, package files, TypeScript and Expo configuration, and assets referenced by `app.json`. Leave generated files and installed dependencies alone. |
+| Reuse | Keep `src/components/themed-text.tsx`, `themed-view.tsx`, the appearance hooks in `src/hooks/` and `src/global.css` for the existing theme. |
+| Modify | Simplify `src/app/_layout.tsx` and `index.tsx`. Simplify `explore.tsx` before renaming it to `history.tsx` in 3.3. Update `src/components/app-tabs.tsx` and `app-tabs.web.tsx` together. Extend `src/constants/theme.ts` in 3.4. |
+| Review for removal | Check both `animated-icon` components, `animated-icon.module.css`, `hint-row.tsx`, `web-badge.tsx`, `ui/collapsible.tsx`, `external-link.tsx` and unused demo images. Review `scripts/reset-project.js` together with its npm script in `package.json`. |
+
+Trace imports and asset references before removing anything. During Step 3.1,
+Semih removed the custom splash overlay together with the manual splash hold
+in `_layout.tsx`. He removed the Docs link from the web tab bar before deleting
+`ExternalLink`. He also retired the reset script, its npm entry and the README
+instructions. Verify each cleanup with TypeScript and an iPhone check.
+
 ## Functional requirements
 
 Use this section as a reference for decisions already made. Only the features

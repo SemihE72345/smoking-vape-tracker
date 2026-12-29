@@ -2,9 +2,124 @@
 
 ## Resume here
 
-**Phase 2 — Development environment setup** is complete. Semih stopped Metro
-and confirmed completion. Use the [Phase 3 handover prompt](#phase-3-handover-prompt)
-in a fresh project chat.
+**Phase 3 — Core application and navigation** is in progress. Step 3.1 is
+complete. Resume at Step 3.2 by discussing how Home, a reusable consumption
+card and the recording logic will work together. Keep the existing folders
+and add files as needed. Explore becomes History in Step 3.3.
+
+Semih prefers fewer knowledge checks. Keep the practical exercises and
+review his code and test results. Save questions for new concepts, design
+decisions or troubleshooting. Skip repeated recall questions after routine edits.
+
+## Phase 3 — Core application and navigation
+
+- [x] Semih approved the [11-step plan](ROADMAP.md#approved-phase-3-plan) and
+  [preliminary file decisions](ROADMAP.md#phase-3-starter-file-decisions).
+- [x] 3.1 Review and simplify the Expo starter.
+  - [x] Reviewed the starter source, navigation, configuration and dependencies.
+    The working tree was clean before the documentation update.
+  - [x] Exercise 3.1.1, Steps 1–3. Semih inspected the source tree and imports,
+    then traced `AnimatedIcon`, `HintRow`, `Collapsible` and `ExternalLink`.
+    We reviewed platform-specific files, props and the boolean state in `Collapsible`.
+  - [x] Semih agreed to remove `Collapsible` during cleanup and reconsider it
+    when designing History in 3.9. No application files have changed.
+  - [x] Exercise 3.1.1, Step 4. Semih chose Option A. During cleanup, remove
+    the starter documentation links and imports from `explore.tsx` and
+    `app-tabs.web.tsx`. Verify no callers remain before removing `external-link.tsx`.
+  - [x] Reviewed all six knowledge check answers. We covered navigation,
+    shared dependencies, splash screen behaviour, theming and how refactoring
+    preserves observable behaviour. Semih explained how small changes help
+    isolate errors.
+  - [x] Semih approved removing only the “Fresh start” hint as the first edit.
+  - [x] Exercise 3.1.2a, Steps 1–2. Semih started Metro and verified all three
+    hints on the iPhone. Home → Explore → Home worked without errors.
+  - [x] Exercise 3.1.2a, Step 3. Reviewed Semih's diff in `mobile/src/app/index.tsx`.
+    Only the four lines for “Fresh start” were removed. Semih explained why
+    the two remaining rows still need the `HintRow` import.
+  - [x] Exercise 3.1.2a, Step 4. Semih confirmed the expected Home screen after
+    Fast Refresh and successful navigation to Explore and back. We reviewed
+    how regression testing can catch issues outside the edited screen.
+  - [x] Exercise 3.1.2a, Step 5. Codex ran the local TypeScript compiler with
+    `--noEmit` in `mobile/` (exit code 0, no diagnostics). The final application
+    diff contained only the four deleted lines for “Fresh start”.
+  - [x] Exercise 3.1.2b. Semih removed the heading, remaining hints and their
+    container. He confirmed the logo and welcome text moved to the centre
+    on the iPhone and spotted the unused `HintRow` import and `getDevMenuHint`
+    function in VS Code. Reviewed the diff. TypeScript passed with exit code 0.
+  - [x] Exercise 3.1.2c. Semih traced the imports and removed `getDevMenuHint()`.
+    Verified that `HomeScreen` still uses `Platform` and `ThemedText`.
+    TypeScript passed with exit code 0.
+  - [x] Semih confirmed Home was unchanged after removing the helper and that
+    VS Code greyed out `Device` and `HintRow`. Reviewed the subsequent removal of
+    both imports. The component file and package remain present. TypeScript
+    passed with exit code 0. We distinguished imports from inheritance.
+  - [x] Exercise 3.1.2c complete. Semih confirmed that VS Code removed both
+    imports automatically and the iPhone still showed the Expo logo and
+    welcome heading without errors.
+  - [x] Exercise 3.1.2d. Semih removed the unused `code` and `stepContainer`
+    styles and explained why `Spacing` is still needed. He confirmed the logo
+    and welcome text remained centred on the iPhone without errors. Verified
+    the four remaining styles and a TypeScript exit code of 0.
+  - [x] Exercise 3.1.2e. Verified that Semih removed `AnimatedIcon` and its
+    import from Home. `_layout.tsx` still renders `AnimatedSplashOverlay`.
+    TypeScript passed with exit code 0.
+  - [x] On full reload, Semih saw the brief startup animation followed by the
+    centred welcome heading without the Home logo. Home → Explore → Home
+    worked without errors.
+  - [x] Exercise 3.1.2f. Semih changed the Home heading to “Today” and
+    confirmed it was centred on the iPhone with no errors.
+  - [x] Exercise 3.1.2g. Reviewed the full Home diff. The safe area, themed
+    components and spacing remain intact. TypeScript passed with exit code 0.
+    The web-only Expo badge remains for later cleanup.
+  - [x] Exercise 3.1.3, Step 1. Semih removed all five collapsible sections,
+    their container, two imports and four styles. He verified Explore and
+    navigation in both directions on the iPhone. TypeScript passed with exit code 0.
+  - [x] Exercise 3.1.3, Step 2. Semih removed the description, documentation
+    button and unused imports and styles. He cleared trailing whitespace
+    manually and verified the Explore heading and both tabs on the iPhone.
+    TypeScript and `git diff --check` passed.
+  - [x] Exercise 3.1.4. Semih removed both `WebBadge` references and unused
+    imports. Only Explore still needs `Platform` for `Platform.select`. Semih
+    verified both screens and tab navigation on the iPhone. TypeScript and
+    `git diff --check` passed. The unused badge component remains for cleanup.
+  - [x] Exercise 3.1.5. Semih removed the custom splash overlay, manual splash
+    hold and both imports. A full reload reached Today without the animation
+    and both tabs worked on the iPhone. TypeScript and `git diff --check` passed.
+  - [x] Exercise 3.1.6. Semih restored the final newline in `_layout.tsx`,
+    deleted the six unused files and empty `ui` folder, and verified a full
+    reload and both tabs. No stale source references remained. TypeScript
+    and `git diff --check` passed.
+  - [x] 3.1.7 Semih removed the web starter branding, Docs button and unused
+    external link component. Both routes and `props.children` remain intact.
+    No source references to `ExternalLink` remain. TypeScript and
+    `git diff --check` passed. Semih verified both iPhone tabs. The browser
+    version has not been tested.
+  - [x] 3.1.8 Part A. Semih deleted the eight demo images. After a full reload
+    he verified Today, both tab icons and navigation. Confirmed all configured
+    assets, iOS icon layers and tab icon variants remain. TypeScript and
+    `git diff --check` passed.
+  - [x] 3.1.8 Part B. Semih removed the reset script, npm entry and README
+    instructions. Both Semih and Codex verified the five remaining commands
+    with `npm run`. Semih reported the app still worked without errors.
+  - [x] 3.1.9 Reviewed the changes and checked for stale references under
+    `mobile/`. All 15 asset paths checked were present. TypeScript and
+    `git diff --check` passed. Dependencies and the lockfile are unchanged.
+  - [x] 3.1.9 Semih restarted Metro and reopened Expo Go on the iPhone.
+    Today and Explore displayed correctly, both tab icons were visible and
+    Home → Explore → Home worked without errors. The final TypeScript and
+    Git whitespace checks passed.
+- [ ] 3.2 Establish the application structure.
+- [ ] 3.3 Configure Home and History navigation.
+- [ ] 3.4 Establish the visual theme.
+- [ ] 3.5 Build the Home screen layout.
+- [ ] 3.6 Build a reusable consumption card.
+- [ ] 3.7 Introduce React state and event handling.
+- [ ] 3.8 Implement temporary undo.
+- [ ] 3.9 Build History with synthetic data.
+- [ ] 3.10 Share temporary data between screens and verify the
+  [sample walkthrough](ROADMAP.md#interface-direction).
+- [ ] 3.11 Test, review and document the results.
+- [ ] Semih explicitly confirms Phase 3 is complete before Phase 4 begins.
 
 ## Phase 2 — Development environment setup
 
@@ -95,8 +210,8 @@ point. The detailed feature list is available for reference when needed.
 
 Windows 10 and iPhone 14 Pro Max. Git, GitHub, VS Code and Codex are configured.
 The SQLite schema and sample undo query passed in-memory checks with synthetic
-data. The Expo starter and Fast Refresh both worked on the iPhone. The starter
-still uses Home and Explore. Tracker screens and SQLite integration remain ahead.
+data. The simplified app runs on the iPhone with Today on Home and a placeholder
+Explore screen. SQLite integration remains scheduled for Phase 4.
 
 ## File and Git permissions
 
