@@ -185,7 +185,7 @@ from this array so that logging and undo each require just one state change.
 | `type` | Either `'vape'` or `'cigarette'` | `type` |
 | `occurredAt` | Local date and time with the UTC offset at recording | `occurred_at` |
 
-**Responsibilities for review in 3.2.3**
+**Responsibilities approved in 3.2.3**
 
 1. Home passes each card its count and callbacks for logging and undo. The
    card reports taps. Home presents the undo confirmation.
@@ -361,13 +361,25 @@ The following options are outside the MVP.
 | BL-010 | Revisit optional target notifications in a later phase |
 | BL-011 | Consider optional app authentication, such as Face ID or a PIN, in Phase 7 |
 
+## Step and phase review
+
+Apply this workflow to each numbered step such as 3.3 and to the phase as
+a whole. Group exercises such as 3.3.1 and 3.3.2 into their parent step.
+
+1. Verify the work, review what was learned and resolve outstanding issues.
+2. Record the test results, decisions, completed checklist and next starting
+   point in PROGRESS.md before the final Git review. Update ROADMAP.md where
+   needed. Wait for Semih's confirmation before marking a phase complete.
+3. Review the full milestone together, including code, assets, documentation,
+   new files, deletions and any handover. If the scope changes, refresh the
+   review before committing.
+4. Wait for explicit instructions to commit and push. Include the whole
+   reviewed milestone in the commit. Verify the remote commit, working tree
+   and published completion checklist before starting the next step.
+
 ## Phase handoff
 
-1. Review the phase checklist, explain what was learned and record verification results.
-2. Ask Semih to confirm phase completion. Keep the current phase open until confirmed.
-3. Update PROGRESS.md and explain the changes. Wait for Semih's instructions for each commit and push. Use a short, specific commit message.
-4. Start the next phase in a fresh project chat using the handoff prompt.
-
-When a commit or push request also contains new decisions, complete the requested
-Git operations on the reviewed version first. Keep the new decisions in local
-edits for the next review.
+Include a concise handover in the final review for each phase. Start the
+next phase in a fresh project chat after Semih confirms phase completion.
+Also use a fresh chat within Phase 3 after the Step 3.3 milestone, starting
+with Step 3.4.

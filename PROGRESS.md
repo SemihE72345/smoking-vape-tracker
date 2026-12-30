@@ -2,10 +2,9 @@
 
 ## Resume here
 
-**Phase 3 — Core application and navigation** is in progress. Resume at
-Exercise 3.2.3. The undo selection exercise passed after one spelling fix.
-Finalise the [event model](ROADMAP.md#phase-3-event-model) and shared state
-responsibilities before moving to Home and History navigation in Step 3.3.
+**Phase 3 — Core application and navigation** is in progress. Steps 3.1–3.3
+are complete. After the Step 3.3 Git review and push, use the
+[Step 3.4 handover](#step-34-handover) in a fresh project chat.
 
 Semih prefers fewer knowledge checks. Keep the practical exercises and
 review his code and test results. Save questions for new concepts, design
@@ -108,7 +107,7 @@ decisions or troubleshooting. Skip repeated recall questions after routine edits
     Today and Explore displayed correctly, both tab icons were visible and
     Home → Explore → Home worked without errors. The final TypeScript and
     Git whitespace checks passed.
-- [ ] 3.2 Establish the application structure.
+- [x] 3.2 Establish the application structure.
   - [x] 3.2.1 Semih approved the [directory responsibilities and naming conventions](ROADMAP.md#approved-application-structure-and-naming).
     Introduce files as needed. SQLite remains in Phase 4.
   - [x] 3.2.2 Semih chose Option B. Start with individual timestamped events
@@ -120,9 +119,27 @@ decisions or troubleshooting. Skip repeated recall questions after routine edits
     `eligibleEvents` declaration in memory, strict TypeScript and eight synthetic
     cases passed, including tied timestamps, different offsets and unchanged
     input. No app code was added.
-  - [ ] 3.2.3 Review the documented responsibilities for logging, derived
-    counts, undo and shared state before finalising the architecture.
-- [ ] 3.3 Configure Home and History navigation.
+  - [x] 3.2.3 Semih approved the [event model](ROADMAP.md#phase-3-event-model)
+    and the responsibilities for logging, derived counts, undo and shared
+    state. The reviewed architecture was committed and pushed as `bfc8951`.
+- [x] 3.3 Configure Home and History navigation.
+  - [x] 3.3.1 Semih renamed the route, component and heading and updated the
+    native and web tabs. Home → History → Home passed on the iPhone and
+    TypeScript passed. The old icon stayed in place until 3.3.2.
+  - [x] 3.3.2 Semih set the History icon to `clock.arrow.circlepath` on iOS
+    and `history` on Android. After a full reload he verified the clock icon
+    and both tabs on the iPhone. TypeScript passed.
+  - [x] 3.3.2 Semih verified the filled Home icon when selected, its outline
+    when History is selected, the History clock and both tabs on the iPhone
+    after a full reload. TypeScript passed. No tab PNG references remain.
+  - [x] 3.3.2 Semih removed all six starter tab PNGs and the `tabIcons` folder.
+  - [x] 3.3.3 Semih restarted Metro and reopened Expo Go. Today and History
+    appeared with the correct tab labels and icons. Both directions of
+    navigation worked without errors on the iPhone.
+  - [x] 3.3.3 TypeScript passed. Expo's generated routes include `/history`
+    and exclude `/explore`. No old tab image references remain. All nine
+    configured asset paths and icon resources were present. Android and
+    browser navigation have not been tested at runtime.
 - [ ] 3.4 Establish the visual theme.
 - [ ] 3.5 Build the Home screen layout.
 - [ ] 3.6 Build a reusable consumption card.
@@ -224,15 +241,36 @@ point. The detailed feature list is available for reference when needed.
 Windows 10 and iPhone 14 Pro Max. Git, GitHub, VS Code and Codex are configured.
 The SQLite schema and sample undo query passed in-memory checks with synthetic
 data. The simplified app runs on the iPhone with Today on Home and a placeholder
-Explore screen. SQLite integration remains scheduled for Phase 4.
+History screen. SQLite integration remains scheduled for Phase 4.
 
 ## File and Git permissions
 
 Semih authorised ongoing updates to ROADMAP.md and PROGRESS.md only. Follow
 [AGENTS.md](AGENTS.md) for other changes. Wait for explicit instructions before
-each commit and push. Commit or push only reviewed changes. If the same message
-includes new decisions, finish the requested Git operations first, then record
-the new decisions locally for review. Keep commit messages short and specific.
+each commit and push. Follow the [step and phase review workflow](ROADMAP.md#step-and-phase-review).
+Record completion and the next starting point before the final review. If
+approval arrives with changes to the reviewed scope, update the review first.
+Keep commit messages short and specific.
+
+## Step 3.4 handover
+
+> Continue Phase 3 at Step 3.4, establishing the visual theme. Read AGENTS.md,
+> PROGRESS.md and the interface, event model and review workflow in ROADMAP.md.
+> I use Windows 10, VS Code, Expo SDK 58 in `mobile/` and Expo Go on my
+> iPhone 14 Pro Max. Steps 3.1–3.3 are complete. Home shows Today and the
+> History screen is a placeholder. Both tabs use native icons. TypeScript
+> and the fresh iPhone launch passed after the old tab PNGs were removed.
+>
+> Start by reviewing `mobile/src/constants/theme.ts`, `use-theme.ts`,
+> `themed-text.tsx` and `themed-view.tsx`. Help me choose accessible teal
+> for vape puffs and indigo for cigarettes in both light and dark appearance.
+> Discuss contrast, spacing and typography before edits. We'll build the
+> Home layout in 3.5. Keep synthetic events in memory and SQLite in Phase 4.
+>
+> Mentor me through practical tasks. Let me write the app code and review
+> my changes. Ask before editing anything except ROADMAP.md and PROGRESS.md.
+> Use fewer recall questions. Review each complete numbered step including
+> its completion record before requesting explicit commit and push approval.
 
 ## Phase 3 handover prompt
 
