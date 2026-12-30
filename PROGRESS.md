@@ -2,10 +2,10 @@
 
 ## Resume here
 
-**Phase 3 — Core application and navigation** is in progress. Step 3.1 is
-complete. Resume at Step 3.2 by discussing how Home, a reusable consumption
-card and the recording logic will work together. Keep the existing folders
-and add files as needed. Explore becomes History in Step 3.3.
+**Phase 3 — Core application and navigation** is in progress. Resume at
+Exercise 3.2.3. The undo selection exercise passed after one spelling fix.
+Finalise the [event model](ROADMAP.md#phase-3-event-model) and shared state
+responsibilities before moving to Home and History navigation in Step 3.3.
 
 Semih prefers fewer knowledge checks. Keep the practical exercises and
 review his code and test results. Save questions for new concepts, design
@@ -109,6 +109,19 @@ decisions or troubleshooting. Skip repeated recall questions after routine edits
     Home → Explore → Home worked without errors. The final TypeScript and
     Git whitespace checks passed.
 - [ ] 3.2 Establish the application structure.
+  - [x] 3.2.1 Semih approved the [directory responsibilities and naming conventions](ROADMAP.md#approved-application-structure-and-naming).
+    Introduce files as needed. SQLite remains in Phase 4.
+  - [x] 3.2.2 Semih chose Option B. Start with individual timestamped events
+    in memory and derive both counts. Use practical design challenges drawing
+    on Semih's JavaScript and SQL experience.
+  - [x] 3.2.3 Semih designed `findUndoEventId` for reuse in 3.8. Filter by
+    recorded local date and type, sort the filtered copy by instant then ID
+    descending, and return the first ID or `null`. After correcting the
+    `eligibleEvents` declaration in memory, strict TypeScript and eight synthetic
+    cases passed, including tied timestamps, different offsets and unchanged
+    input. No app code was added.
+  - [ ] 3.2.3 Review the documented responsibilities for logging, derived
+    counts, undo and shared state before finalising the architecture.
 - [ ] 3.3 Configure Home and History navigation.
 - [ ] 3.4 Establish the visual theme.
 - [ ] 3.5 Build the Home screen layout.

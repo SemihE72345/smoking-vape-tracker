@@ -114,10 +114,10 @@ Use synthetic records on the iPhone and check each feature as it is built.
 
 ## Approved Phase 3 plan
 
-Build the [Home and History interface](#interface-direction) in small, testable
-steps using synthetic data held in memory. A full reload can reset the sample
-data. Phase 4 adds SQLite persistence and event-based undo. Phase 5 calculates
-daily, weekly and monthly totals from recorded events.
+Build the [Home and History interface](#interface-direction) using
+[synthetic events held in memory](#phase-3-event-model). A full reload can
+reset the sample data. Phase 4 persists events and undo operations in SQLite.
+Phase 5 verifies daily, weekly and monthly totals across calendar boundaries.
 
 | Step | Topic | What to demonstrate |
 | --- | --- | --- |
@@ -127,10 +127,10 @@ daily, weekly and monthly totals from recorded events.
 | 3.4 | Establish the visual theme | Define shared colours, spacing and typography. Check readability in light and dark appearance. |
 | 3.5 | Build the Home screen layout | Stack the teal vape card above the indigo cigarette card with sample counts clear of the safe area and tabs. |
 | 3.6 | Build a reusable consumption card | Use one component with typed props for each card's title, count, colour and controls. |
-| 3.7 | Introduce React state and event handling | Update each count independently with one tap and verify rapid taps. |
-| 3.8 | Implement temporary undo | Confirm or cancel undo for each type and prevent counts from dropping below zero. |
-| 3.9 | Build the History screen | Show individual days and daily, weekly and monthly views using sample totals. |
-| 3.10 | Share temporary data between screens | Keep recording logic separate from the UI and verify that Home and History agree after logging and undo. |
+| 3.7 | Introduce React state and event handling | Append one timestamped event per tap. Derive today's counts and verify rapid taps. |
+| 3.8 | Implement temporary undo | Confirm or cancel removal of the latest matching event today. Handle an empty result. |
+| 3.9 | Build the History screen | Use synthetic events to show individual days and preview daily, weekly and monthly views. |
+| 3.10 | Share temporary data between screens | Give Home and History one shared event list. Verify both screens agree after logging and undo. |
 | 3.11 | Test, review and document | Run TypeScript checks, test on the iPhone, review accessibility and architecture, and record results before requesting phase confirmation. |
 
 ### Phase 3 starter file decisions
@@ -151,6 +151,58 @@ Semih removed the custom splash overlay together with the manual splash hold
 in `_layout.tsx`. He removed the Docs link from the web tab bar before deleting
 `ExternalLink`. He also retired the reset script, its npm entry and the README
 instructions. Verify each cleanup with TypeScript and an iPhone check.
+
+### Approved application structure and naming
+
+Keep the existing `mobile/src/` layout. Add files and directories when a feature
+first needs them. The examples below describe where future code belongs.
+
+| Directory | Responsibility | Example |
+| --- | --- | --- |
+| `app/` | Screens, routes and shared layout | `index.tsx` |
+| `components/` | Reusable interface elements | `consumption-card.tsx` |
+| `constants/` | Shared colours, spacing and other constants | `theme.ts` |
+| `hooks/` | Reusable React behaviour | `use-consumption.ts` |
+| `types/` | Shared TypeScript data structures | `consumption.ts` |
+| `services/` | Recording rules and operations | `consumption-service.ts` |
+| `database/` | SQLite operations from Phase 4 | `consumption-events.ts` |
+
+Use lowercase directories and kebab-case filenames, preserving Expo Router's
+special names such as `_layout.tsx`. Use `.tsx` for JSX and `.ts` otherwise.
+Use PascalCase for components, types and shared theme objects, camelCase for
+variables and functions, and a `use` prefix for hooks. Use UPPER_SNAKE_CASE for
+fixed primitive constants and snake_case for SQLite tables and columns.
+
+### Phase 3 event model
+
+Semih chose Option B for Phase 3. Keep one array of synthetic consumption
+events in memory. Each tap creates one event. Calculate the displayed counts
+from this array so that logging and undo each require just one state change.
+
+| TypeScript field | Meaning | Phase 4 SQLite column |
+| --- | --- | --- |
+| `id` | Unique numeric identifier. Use increasing IDs to distinguish rapid taps. | `id` |
+| `type` | Either `'vape'` or `'cigarette'` | `type` |
+| `occurredAt` | Local date and time with the UTC offset at recording | `occurred_at` |
+
+**Responsibilities for review in 3.2.3**
+
+1. Home passes each card its count and callbacks for logging and undo. The
+   card reports taps. Home presents the undo confirmation.
+2. Recording logic creates an event for a tap, counts events by recorded
+   local day and type, and selects the latest eligible event for undo.
+   All Phase 3 events are quick entries. Compare timestamps by instant
+   and break ties with the higher ID.
+3. Home initially owns the event array. Apply each change to the latest
+   state and return a new array. Confirmed undo removes one selected ID.
+   Cancellation or no eligible event leaves the array unchanged.
+4. In 3.10, move ownership above the tabs so Home and History read the same
+   array. A React Context provider is one option. Keep database calls out
+   of the screens when SQLite is introduced in Phase 4.
+
+**Regression case.** Give two puffs the same timestamp, then log a cigarette.
+Confirm Undo Vape. Only the higher-ID puff should disappear. Check the
+remaining event IDs as well as the totals on each screen.
 
 ## Functional requirements
 
