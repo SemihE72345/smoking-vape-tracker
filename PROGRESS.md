@@ -2,9 +2,11 @@
 
 ## Resume here
 
-**Phase 3 — Core application and navigation** is in progress. Steps 3.1–3.3
-are complete. After the Step 3.3 Git review and push, use the
-[Step 3.4 handover](#step-34-handover) in a fresh project chat.
+**Phase 3 — Core application and navigation** is in progress. Steps 3.1–3.4
+are complete. After verifying the Step 3.4 commit and push, start
+**3.5 — Build the Home screen layout**. Review `mobile/src/app/index.tsx`
+and plan how to stack the teal vape card above the indigo cigarette card
+with synthetic counts clear of the safe area and tabs.
 
 Semih prefers fewer knowledge checks. Keep the practical exercises and
 review his code and test results. Save questions for new concepts, design
@@ -140,7 +142,28 @@ decisions or troubleshooting. Skip repeated recall questions after routine edits
     and exclude `/explore`. No old tab image references remain. All nine
     configured asset paths and icon resources were present. Android and
     browser navigation have not been tested at runtime.
-- [ ] 3.4 Establish the visual theme.
+- [x] 3.4 Establish the visual theme.
+  - [x] 3.4.1 Added teal for vape puffs and indigo for cigarettes to both
+    palettes. Verified both keys in `ThemeColor` and checked text contrast.
+  - [x] 3.4.2 Reviewed padding, margins and gaps. Kept the existing spacing scale.
+  - [x] 3.4.3 Added `count`, `cardTitle` and `buttonLabel`. TypeScript passed.
+    Semih confirmed matching screen headings and working navigation on the iPhone.
+  - [x] 3.4.4a–b Reviewed temporary Home previews with 24 synthetic puffs and
+    3 cigarettes. Both appearances were readable. Switching from dark to light
+    updated Home without a reload.
+  - [x] 3.4.4c Completed text scaling tests. The largest standard size passed.
+    At maximum accessibility size, the temporary Home preview failed. Today
+    and Log cigarette were unreachable, Home could not scroll, and the tab bar
+    obscured part of the cigarette count. History's heading remained visible
+    and navigation worked. Semih restored his usual text size and deferred
+    the decision on large-text layout changes to future development.
+  - [x] 3.4.4d Semih verified on the iPhone that Home, History and the native
+    tab bar updated automatically when switching appearances. Navigation
+    worked in both modes without errors or manual reloads.
+  - [x] 3.4.4e Semih removed both previews and the temporary style. Home
+    matches the Step 3.3 version. TypeScript and `git diff --check` passed.
+    After restarting Metro, Semih verified Today, History, both native tab
+    icons, appearance switching and navigation on the iPhone without errors.
 - [ ] 3.5 Build the Home screen layout.
 - [ ] 3.6 Build a reusable consumption card.
 - [ ] 3.7 Introduce React state and event handling.

@@ -4,7 +4,7 @@ import { Fonts, ThemeColor } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
 export type ThemedTextProps = TextProps & {
-  type?: 'default' | 'title' | 'small' | 'smallBold' | 'subtitle' | 'link' | 'linkPrimary' | 'code';
+  type?: 'default' | 'count' | 'cardTitle' | 'buttonLabel' | 'title' | 'small' | 'smallBold' | 'subtitle' | 'link' | 'linkPrimary' | 'code';
   themeColor?: ThemeColor;
 };
 
@@ -31,9 +31,24 @@ const styles = StyleSheet.create({
     fontWeight: 500,
   },
   title: {
-    fontSize: 48,
+    fontSize: 32,
     fontWeight: 600,
-    lineHeight: 52,
+    lineHeight: 40,
+  },
+  count: {
+    fontSize: 48,
+    fontWeight: 700,
+    lineHeight: 56,
+  },
+  cardTitle: {
+    fontSize: 20,
+    fontWeight: 600,
+    lineHeight: 28,
+  },
+  buttonLabel: {
+    fontSize: 16,
+    fontWeight: 600,
+    lineHeight: 24,
   },
   subtitle: {
     fontSize: 32,

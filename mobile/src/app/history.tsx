@@ -34,7 +34,7 @@ export default function HistoryScreen() {
       contentContainerStyle={[styles.contentContainer, contentPlatformStyle]}>
       <ThemedView style={styles.container}>
         <ThemedView style={styles.titleContainer}>
-          <ThemedText type="subtitle">History</ThemedText>
+          <ThemedText type="title">History</ThemedText>
         </ThemedView>
       </ThemedView>
     </ScrollView>
