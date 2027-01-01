@@ -2,11 +2,11 @@
 
 ## Resume here
 
-**Phase 3 — Core application and navigation** is in progress. Steps 3.1–3.4
-are complete. After verifying the Step 3.4 commit and push, start
-**3.5 — Build the Home screen layout**. Review `mobile/src/app/index.tsx`
-and plan how to stack the teal vape card above the indigo cigarette card
-with synthetic counts clear of the safe area and tabs.
+**Phase 3 — Core application and navigation** is in progress. Steps 3.1–3.5
+are complete. After verifying the Step 3.5 commit and push, start
+**3.6 — Build a reusable consumption card**. Compare the two cards in
+`mobile/src/app/index.tsx` and identify which values should become typed
+props for `ConsumptionCard`. Keep the shared layout and spacing in Home.
 
 Semih prefers fewer knowledge checks. Keep the practical exercises and
 review his code and test results. Save questions for new concepts, design
@@ -164,7 +164,32 @@ decisions or troubleshooting. Skip repeated recall questions after routine edits
     matches the Step 3.3 version. TypeScript and `git diff --check` passed.
     After restarting Metro, Semih verified Today, History, both native tab
     icons, appearance switching and navigation on the iPhone without errors.
-- [ ] 3.5 Build the Home screen layout.
+- [x] 3.5 Build the Home screen layout.
+  - [x] 3.5.1 Reviewed the Home layout. Semih chose Option A, with Today
+    aligned to the left edge of the stacked cards. Centre the content inside
+    each card, with the teal vape card above the indigo cigarette card.
+  - [x] 3.5.2 Semih removed the hero wrapper and duplicate horizontal padding.
+    He verified Today at the top left and working navigation on the iPhone.
+    TypeScript and `git diff --check` passed.
+  - [x] 3.5.3 Semih corrected the heading indentation and added the vape
+    card with a centred label and a teal synthetic count of 24. The dark-mode
+    screenshot showed equal side margins. Semih verified both appearances
+    and navigation on the iPhone. TypeScript and `git diff --check` passed.
+  - [x] 3.5.4 Semih added the cigarette card with an indigo synthetic count
+    of 3. Both cards now share one `cardContainer`. The iPhone screenshots
+    confirmed that the gap decreased from 24 to 16 points and both cards
+    retained identical dimensions. TypeScript and `git diff --check` passed.
+  - [x] 3.5.5 Semih reported that all four synthetic count pairs passed
+    (0/0, 1/9, 100/99 and 1000/100). At his usual text size, the baseline
+    and Test D screenshots showed identical 1,146 × 374 px cards, 72 px
+    side margins and a 48 px gap. Both counts stayed centred on one line.
+    Verified that the source again uses 24 and 3. TypeScript
+    and `git diff --check` passed. No layout changes were needed.
+  - [x] 3.5.6 After restarting Metro, Semih confirmed a fresh iPhone launch,
+    the stacked cards clear of the safe area and tabs, Home → History → Home
+    navigation and automatic appearance changes on both screens. TypeScript
+    and `git diff --check` passed. Only Home and this progress record changed.
+    The maximum accessibility text size test from 3.4 was not repeated.
 - [ ] 3.6 Build a reusable consumption card.
 - [ ] 3.7 Introduce React state and event handling.
 - [ ] 3.8 Implement temporary undo.
@@ -263,8 +288,9 @@ point. The detailed feature list is available for reference when needed.
 
 Windows 10 and iPhone 14 Pro Max. Git, GitHub, VS Code and Codex are configured.
 The SQLite schema and sample undo query passed in-memory checks with synthetic
-data. The simplified app runs on the iPhone with Today on Home and a placeholder
-History screen. SQLite integration remains scheduled for Phase 4.
+data. Home shows two stacked cards with static synthetic counts of 24 vape
+puffs and 3 cigarettes. History remains a placeholder. SQLite integration
+remains scheduled for Phase 4.
 
 ## File and Git permissions
 
