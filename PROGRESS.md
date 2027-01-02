@@ -2,11 +2,10 @@
 
 ## Resume here
 
-**Phase 3 — Core application and navigation** is in progress. Steps 3.1–3.5
-are complete. After verifying the Step 3.5 commit and push, start
-**3.6 — Build a reusable consumption card**. Compare the two cards in
-`mobile/src/app/index.tsx` and identify which values should become typed
-props for `ConsumptionCard`. Keep the shared layout and spacing in Home.
+**Phase 3 — Core application and navigation** is in progress. Steps 3.1–3.6
+are complete. After verifying the Step 3.6 milestone on `origin/main` and a
+clean working tree, continue **3.7 — Introduce React state and event handling**
+in a fresh chat. See the [Step 3.7 handover](#step-37-handover).
 
 Semih prefers fewer knowledge checks. Keep the practical exercises and
 review his code and test results. Save questions for new concepts, design
@@ -190,7 +189,52 @@ decisions or troubleshooting. Skip repeated recall questions after routine edits
     navigation and automatic appearance changes on both screens. TypeScript
     and `git diff --check` passed. Only Home and this progress record changed.
     The maximum accessibility text size test from 3.4 was not repeated.
-- [ ] 3.6 Build a reusable consumption card.
+- [x] 3.6 Build a reusable consumption card.
+  - [x] 3.6.1 Semih designed the required title, count and theme colour props.
+    Home controls the layout and spacing between cards.
+  - [x] 3.6.2 Semih created `consumption-card.tsx` with four imports and
+    `ConsumptionCardProps`. TypeScript passed. In-memory checks accepted both
+    sample cards and rejected a string count, a missing count and an invalid
+    colour. Home is unchanged.
+  - [x] 3.6.3 Semih implemented the named export with destructured props and
+    the existing card style. Home is unchanged. TypeScript passed. In-memory
+    JSX checks accepted both categories and zero, and rejected a string count,
+    an invalid colour and each missing prop. Rendering awaits integration.
+  - [x] 3.6.4 Home renders two sibling `ConsumptionCard` instances in one
+    container. The card style matches Step 3.5. The dark-mode comparison
+    matched the baseline below the status bar. Semih verified both appearances,
+    navigation and an unchanged layout after removing the extra wrapper.
+    TypeScript and `git diff --check` passed.
+  - [x] 3.6.5 Design and add the recording and undo controls.
+    - [x] 3.6.5a Semih chose a wide, category-coloured “+ Log” button and a
+      smaller neutral “Undo” button side by side. Both cards use the same
+      visible labels. Keep the category clear in each VoiceOver label.
+    - [x] 3.6.5b Semih added required `onLog`, `onUndo` and `canUndo` props
+      and supplied temporary callbacks from Home. He confirmed the UI stayed
+      unchanged. TypeScript and whitespace checks passed. In-memory tests
+      verified each callback printed its own message once when invoked.
+    - [x] 3.6.5c Semih added the shared “+ Log” button. The dark-mode
+      screenshot shows matching 350 × 48 point buttons. TypeScript and
+      whitespace checks passed. In-memory checks verified both palettes
+      and one correct console message per callback invocation. Semih fixed
+      the indentation and confirmed all six iPhone checks passed, including
+      light mode, category-specific callbacks, repeated taps, unchanged
+      counts and navigation.
+    - [x] 3.6.5d Semih connected each neutral “Undo” button to `onUndo`.
+      Both rows measured 228 × 48 points for “+ Log” and 114 × 48 points
+      for “Undo” with an 8-point gap. Semih confirmed all eight iPhone
+      tests passed. TypeScript and whitespace checks passed.
+    - [x] 3.6.5e Semih added pressed feedback and disabled Undo using
+      `canUndo`. All ten iPhone tests passed. Only the cigarette Undo button
+      changed in the card area of the dark-mode screenshot. Both cards are
+      back to `canUndo={true}`. TypeScript, whitespace checks and 16 in-memory
+      combinations of appearance, category, availability and press state passed.
+    - [x] 3.6.5f Semih restarted Metro and confirmed all eight regression
+      tests passed on the iPhone. These covered launch, layout, independent
+      callbacks, repeated taps, pressed feedback and disabled Vape Undo,
+      both appearances, navigation and final code and Git checks. Both
+      `canUndo` props are restored to `true`. TypeScript and whitespace
+      checks passed.
 - [ ] 3.7 Introduce React state and event handling.
 - [ ] 3.8 Implement temporary undo.
 - [ ] 3.9 Build History with synthetic data.
@@ -300,6 +344,25 @@ each commit and push. Follow the [step and phase review workflow](ROADMAP.md#ste
 Record completion and the next starting point before the final review. If
 approval arrives with changes to the reviewed scope, update the review first.
 Keep commit messages short and specific.
+
+## Step 3.7 handover
+
+Continue in a fresh chat from Step 3.7. Read AGENTS.md, this progress record,
+the [Phase 3 event model](ROADMAP.md#phase-3-event-model) and the
+[review workflow](ROADMAP.md#step-and-phase-review). Semih writes the app
+code. Explain one practical exercise at a time, then review his edits and tests.
+
+Home supplies two `ConsumptionCard` instances with synthetic counts of 24 and 3.
+The four callbacks currently print category-specific messages. The card handles
+presentation, pressed feedback and disabled Undo. History is a placeholder.
+
+Start with a read-only walkthrough of Home's callbacks and React state.
+Use one in-memory array of synthetic events owned by Home. Explain how
+functional state updates handle rapid taps, how increasing numeric IDs
+distinguish events, and how to derive today's counts by type and recorded
+local date. Each tap on “+ Log” will append one event with an offset-aware
+timestamp. Keep undo confirmation and removal in 3.8, shared screen state in
+3.10 and SQLite in Phase 4. Wait for explicit confirmation before Phase 4.
 
 ## Step 3.4 handover
 

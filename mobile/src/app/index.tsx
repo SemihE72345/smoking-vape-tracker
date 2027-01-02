@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import { ConsumptionCard } from '@/components/consumption-card';
 
 export default function HomeScreen() {
   return (
@@ -14,23 +15,23 @@ export default function HomeScreen() {
         </ThemedText>
 
         <ThemedView style={styles.cardContainer}>
-          <ThemedView type="backgroundElement" style={styles.card}>
-            <ThemedText type="cardTitle">
-              Vape puffs
-            </ThemedText>
-            <ThemedText type="count" themeColor="vape">
-              {24}
-            </ThemedText>
-          </ThemedView>
+          <ConsumptionCard
+            title="Vape puffs"
+            count={24}
+            themeColor="vape"
+            onLog={() => console.log('Vape recording requested')}
+            onUndo={() => console.log('Vape undo requested')}
+            canUndo={true}
+          />
 
-          <ThemedView type="backgroundElement" style={styles.card}>
-            <ThemedText type="cardTitle">
-              Cigarettes
-            </ThemedText>
-            <ThemedText type="count" themeColor="cigarette">
-              {3}
-            </ThemedText>
-          </ThemedView>
+          <ConsumptionCard
+            title="Cigarettes"
+            count={3}
+            themeColor="cigarette"
+            onLog={() => console.log('Cigarette recording requested')}
+            onUndo={() => console.log('Cigarette undo requested')}
+            canUndo={true}
+          />
         </ThemedView>
       </SafeAreaView>
     </ThemedView>
@@ -45,12 +46,6 @@ const styles = StyleSheet.create({
   },
   cardContainer: {
     gap: Spacing.three,
-  },
-  card: {
-    alignItems: 'center',
-    padding: Spacing.three,
-    gap: Spacing.two,
-    borderRadius: Spacing.three,
   },
   safeArea: {
     flex: 1,
